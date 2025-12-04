@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application éco-conçue selon les principes du Green IT">
+    <title>EcoTask - Gestionnaire de Tâches Éco-conçu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        header {
+            background: #27ae60;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .eco-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            background: #229954;
+        }
+        
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .task.done {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .task-text {
+            flex: 1;
+        }
+        
+        .delete-btn {
+            padding: 0.5rem 1rem;
+            background: #e74c3c;
+            font-size: 0.9rem;
+        }
+        
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: #ecf0f1;
+            border-radius: 4px;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 0.25rem;
+        }
+        
+        .green-info {
+            background: #d5f4e6;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid #27ae60;
+            margin-top: 1rem;
+        }
+        
+        .green-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #27ae60;
+        }
+        
+        .green-info ul {
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .green-info li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 EcoTask</h1>
+        <span class="eco-badge">Application éco-conçue</span>
+    </header>
+
+    <div class="card">
+        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">Mes Tâches</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Ajouter une nouvelle tâche..." maxlength="100">
+            <button onclick="addTask()">Ajouter</button>
+        </div>
+        <div id="taskList"></div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-bottom: 1rem;">Statistiques</h3>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="activeTasks">0</div>
+                <div class="stat-label">Actives</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="completedTasks">0</div>
+                <div class="stat-label">Terminées</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="card green-info">
+        <h3>♻️ Éco-conception appliquée</h3>
+        <ul>
+            <li>DOM minimal (< 50 éléments)</li>
+            <li>Zéro dépendance externe</li>
+            <li>CSS inline optimisé</li>
+            <li>Stockage local uniquement</li>
+            <li>Design system natif</li>
+        </ul>
+    </div> -->
+
+    <script>
+        let tasks = [];
+        
+        function init() {
+            const saved = localStorage.getItem('tasks');
+            if (saved) tasks = JSON.parse(saved);
+            render();
+        }
+        
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            tasks.push({
+                id: Date.now(),
+                text: text,
+                done: false
+            });
+            
+            input.value = '';
+            save();
+            render();
+        }
+        
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) task.done = !task.done;
+            save();
+            render();
+        }
+        
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            save();
+            render();
+        }
+        
+        function save() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+        
+        function render() {
+            const list = document.getElementById('taskList');
+            
+            if (tasks.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #95a5a6; padding: 2rem;">Aucune tâche. Ajoutez-en une pour commencer!</p>';
+            } else {
+                list.innerHTML = tasks.map(task => `
+                    <div class="task ${task.done ? 'done' : ''}">
+                        <input type="checkbox" class="checkbox" ${task.done ? 'checked' : ''} 
+                               onchange="toggleTask(${task.id})">
+                        <span class="task-text">${task.text}</span>
+                        <button class="delete-btn" onclick="deleteTask(${task.id})">Supprimer</button>
+                    </div>
+                `).join('');
+            }
+            
+            updateStats();
+        }
+        
+        function updateStats() {
+            document.getElementById('totalTasks').textContent = tasks.length;
+            document.getElementById('activeTasks').textContent = tasks.filter(t => !t.done).length;
+            document.getElementById('completedTasks').textContent = tasks.filter(t => t.done).length;
+        }
+        
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addTask();
+        });
+        
+        init();
+    </script>
+</body>
+</html>
