@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Application éco-conçue selon les principes du Green IT">
-    <title>EcoTask - Gestionnaire de Tâches Éco-conçu</title>
+    <meta name="description" content="Jeu éducatif sur le Green IT et l'éco-conception web">
+    <title>EcoQuest - Sauvez la Planète Numérique !</title>
     <style>
         * {
             margin: 0;
@@ -16,121 +16,54 @@
             font-family: system-ui, -apple-system, sans-serif;
             line-height: 1.6;
             color: #2c3e50;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 1rem;
         }
         
         header {
-            background: #27ae60;
-            color: white;
+            background: white;
             padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
         }
         
         h1 {
-            font-size: 1.5rem;
+            font-size: 2rem;
+            color: #27ae60;
             margin-bottom: 0.5rem;
         }
         
-        .eco-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-        
-        .card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .input-group {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        input {
-            flex: 1;
-            padding: 0.75rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 4px;
+        .tagline {
+            color: #7f8c8d;
             font-size: 1rem;
         }
         
-        input:focus {
-            outline: none;
-            border-color: #27ae60;
-        }
-        
-        button {
-            padding: 0.75rem 1.5rem;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        
-        button:hover {
-            background: #229954;
-        }
-        
-        .task {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem;
-            background: #f8f9fa;
-            border-radius: 4px;
-            margin-bottom: 0.5rem;
-        }
-        
-        .task.done {
-            opacity: 0.6;
-            text-decoration: line-through;
-        }
-        
-        .checkbox {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
-        
-        .task-text {
-            flex: 1;
-        }
-        
-        .delete-btn {
-            padding: 0.5rem 1rem;
-            background: #e74c3c;
-            font-size: 0.9rem;
-        }
-        
-        .delete-btn:hover {
-            background: #c0392b;
-        }
-        
-        .stats {
+        .game-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 1.5rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
         }
         
-        .stat {
-            text-align: center;
+        .stat-card {
+            background: white;
             padding: 1rem;
-            background: #ecf0f1;
-            border-radius: 4px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
         }
         
         .stat-value {
@@ -140,151 +73,579 @@
         }
         
         .stat-label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #7f8c8d;
-            margin-top: 0.25rem;
         }
         
-        .green-info {
-            background: #d5f4e6;
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .planet {
+            font-size: 6rem;
+            text-align: center;
+            margin: 1rem 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .health-bar {
+            background: #ecf0f1;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 3px solid #27ae60;
+        }
+        
+        .health-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .option-btn {
             padding: 1rem;
-            border-radius: 4px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.3s;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        
+        .option-btn.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+        
+        .option-btn.wrong {
+            border-color: #e74c3c;
+            background: #fadbd8;
+        }
+        
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        
+        .feedback.correct {
+            background: #d5f4e6;
+            color: #27ae60;
             border-left: 4px solid #27ae60;
+        }
+        
+        .feedback.wrong {
+            background: #fadbd8;
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .next-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
             margin-top: 1rem;
         }
         
-        .green-info h3 {
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
+        .next-btn:hover {
+            background: #5568d3;
+        }
+        
+        .game-over {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .final-score {
+            font-size: 3rem;
             color: #27ae60;
+            margin: 1rem 0;
         }
         
-        .green-info ul {
-            margin-left: 1.5rem;
-            font-size: 0.9rem;
+        .restart-btn {
+            padding: 1rem 2rem;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
         }
         
-        .green-info li {
+        .restart-btn:hover {
+            background: #229954;
+        }
+        
+        .tips-box {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-top: 1rem;
+        }
+        
+        .tips-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tips-text {
+            color: #856404;
+            font-size: 0.95rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .eco-metrics {
+            background: rgba(255,255,255,0.95);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .eco-metrics h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #27ae60;
+        }
+        
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #27ae60;
             margin-bottom: 0.25rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .eco-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        .eco-footer {
+            background: rgba(255,255,255,0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #27ae60;
+            font-weight: 500;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>🌿 EcoTask</h1>
-        <span class="eco-badge">Application éco-conçue</span>
-    </header>
+    <div class="container">
+        <header>
+            <h1>🌍 EcoQuest</h1>
+            <div class="tagline">Sauvez la Planète Numérique !</div>
+        </header>
 
-    <div class="card">
-        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">Mes Tâches</h2>
-        <div class="input-group">
-            <input type="text" id="taskInput" placeholder="Ajouter une nouvelle tâche..." maxlength="100">
-            <button onclick="addTask()">Ajouter</button>
-        </div>
-        <div id="taskList"></div>
-    </div>
-
-    <div class="card">
-        <h3 style="margin-bottom: 1rem;">Statistiques</h3>
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-value" id="totalTasks">0</div>
-                <div class="stat-label">Total</div>
+        <div class="eco-metrics">
+            <h3>📊 Performance Environnementale de ce Site</h3>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-value" id="domCount">--</div>
+                    <div class="metric-label">Éléments DOM</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value" id="pageWeight">--</div>
+                    <div class="metric-label">Poids (KB)</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value" id="httpRequests">1</div>
+                    <div class="metric-label">Requêtes HTTP</div>
+                </div>
             </div>
-            <div class="stat">
-                <div class="stat-value" id="activeTasks">0</div>
-                <div class="stat-label">Actives</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="completedTasks">0</div>
-                <div class="stat-label">Terminées</div>
+            <div style="text-align: center;">
+                <span class="eco-badge">✅ Site Éco-Conçu selon Green IT</span>
             </div>
         </div>
-    </div>
 
-    <!-- <div class="card green-info">
-        <h3>♻️ Éco-conception appliquée</h3>
-        <ul>
-            <li>DOM minimal (< 50 éléments)</li>
-            <li>Zéro dépendance externe</li>
-            <li>CSS inline optimisé</li>
-            <li>Stockage local uniquement</li>
-            <li>Design system natif</li>
-        </ul>
-    </div> -->
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">❓</div>
+                <div class="stat-value"><span id="questionNum">1</span>/5</div>
+                <div class="stat-label">Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value" id="bestScore">0</div>
+                <div class="stat-label">Record</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="planet" id="planet">🌍</div>
+            <div class="health-bar">
+                <div class="health-fill" id="healthBar">100% Santé Planétaire</div>
+            </div>
+        </div>
+
+        <div class="card" id="gameArea">
+            <div class="question-card">
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsArea"></div>
+            </div>
+            <div id="feedbackArea"></div>
+            <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">Question Suivante →</button>
+        </div>
+
+        <div class="card hidden" id="gameOverArea">
+            <div class="game-over">
+                <h2>🎮 Partie Terminée !</h2>
+                <div class="final-score" id="finalScore"></div>
+                <p id="finalMessage"></p>
+                <button class="restart-btn" onclick="restartGame()">🔄 Rejouer</button>
+            </div>
+        </div>
+
+        <div class="eco-footer">
+            ♻️ Cette application respecte les 3 critères clés du Green IT
+        </div>
+    </div>
 
     <script>
-        let tasks = [];
-        
-        function init() {
-            const saved = localStorage.getItem('tasks');
-            if (saved) tasks = JSON.parse(saved);
-            render();
-        }
-        
-        function addTask() {
-            const input = document.getElementById('taskInput');
-            const text = input.value.trim();
-            if (!text) return;
-            
-            tasks.push({
-                id: Date.now(),
-                text: text,
-                done: false
-            });
-            
-            input.value = '';
-            save();
-            render();
-        }
-        
-        function toggleTask(id) {
-            const task = tasks.find(t => t.id === id);
-            if (task) task.done = !task.done;
-            save();
-            render();
-        }
-        
-        function deleteTask(id) {
-            tasks = tasks.filter(t => t.id !== id);
-            save();
-            render();
-        }
-        
-        function save() {
-            localStorage.setItem('tasks', JSON.stringify(tasks));
-        }
-        
-        function render() {
-            const list = document.getElementById('taskList');
-            
-            if (tasks.length === 0) {
-                list.innerHTML = '<p style="text-align: center; color: #95a5a6; padding: 2rem;">Aucune tâche. Ajoutez-en une pour commencer!</p>';
-            } else {
-                list.innerHTML = tasks.map(task => `
-                    <div class="task ${task.done ? 'done' : ''}">
-                        <input type="checkbox" class="checkbox" ${task.done ? 'checked' : ''} 
-                               onchange="toggleTask(${task.id})">
-                        <span class="task-text">${task.text}</span>
-                        <button class="delete-btn" onclick="deleteTask(${task.id})">Supprimer</button>
-                    </div>
-                `).join('');
+        const allQuestions = [
+            {
+                q: "Quel est l'impact principal d'un DOM trop lourd ?",
+                opts: ["Augmentation de la consommation CPU et énergie", "Le site devient plus joli", "Améliore le référencement", "Aucun impact"],
+                correct: 0,
+                tip: "Un DOM avec trop d'éléments ralentit le rendu et consomme plus d'énergie CPU."
+            },
+            {
+                q: "Combien de requêtes HTTP pour un site optimal ?",
+                opts: ["Le moins possible (idéalement 1-5)", "Au moins 50", "Entre 100 et 200", "Peu importe"],
+                correct: 0,
+                tip: "Chaque requête HTTP consomme de l'énergie. Minimiser leur nombre est crucial pour le Green IT."
+            },
+            {
+                q: "Quel est le poids idéal d'une page web éco-conçue ?",
+                opts: ["Moins de 1 MB", "Entre 5 et 10 MB", "Plus de 20 MB", "Le poids n'a pas d'importance"],
+                correct: 0,
+                tip: "Les pages légères (< 1 MB) réduisent la bande passante et l'énergie consommée lors du transfert."
+            },
+            {
+                q: "Comment réduire le poids des données transférées ?",
+                opts: ["Compresser images, minifier CSS/JS, utiliser cache", "Ajouter plus de frameworks", "Utiliser des GIF animés lourds", "Charger toutes les polices Google"],
+                correct: 0,
+                tip: "La compression et la minification réduisent drastiquement le poids des fichiers transférés."
+            },
+            {
+                q: "Pourquoi limiter le nombre d'éléments DOM ?",
+                opts: ["Réduit le temps de rendu et la consommation", "Rend le site plus coloré", "C'est obligatoire légalement", "Pour économiser de l'argent"],
+                correct: 0,
+                tip: "Moins d'éléments DOM = moins de calculs par le navigateur = moins d'énergie consommée."
+            },
+            {
+                q: "Quel format d'image optimise le poids des données ?",
+                opts: ["WebP ou AVIF", "BMP non compressé", "TIFF haute résolution", "PNG en 4K"],
+                correct: 0,
+                tip: "WebP et AVIF offrent une compression 30% meilleure que JPEG, réduisant le poids transféré."
+            },
+            {
+                q: "Qu'est-ce que la minification de fichiers ?",
+                opts: ["Supprimer espaces et commentaires pour réduire le poids", "Rendre les fichiers invisibles", "Cacher le code", "Séparer en plusieurs fichiers"],
+                correct: 0,
+                tip: "La minification peut réduire le poids des fichiers JS/CSS de 20-40%."
+            },
+            {
+                q: "Comment réduire les requêtes HTTP ?",
+                opts: ["Inline CSS/JS, sprites, combiner fichiers", "Charger 10 frameworks différents", "Utiliser 50 polices externes", "Séparer chaque fonction en fichier"],
+                correct: 0,
+                tip: "Regrouper et inline les ressources réduit drastiquement le nombre de requêtes HTTP."
+            },
+            {
+                q: "Quel est l'avantage du lazy loading pour les données ?",
+                opts: ["Charge uniquement ce qui est visible (réduit poids initial)", "Tout charger immédiatement", "Ralentir le site", "Aucun avantage"],
+                correct: 0,
+                tip: "Le lazy loading réduit le poids initial de 50-70% en ne chargeant que le nécessaire."
+            },
+            {
+                q: "Pourquoi utiliser le cache navigateur ?",
+                opts: ["Éviter de retélécharger les mêmes données", "Rendre le site plus lent", "Cacher des informations", "C'est une obligation"],
+                correct: 0,
+                tip: "Le cache évite de retransférer les mêmes données, économisant bande passante et énergie."
+            },
+            {
+                q: "Qu'est-ce qu'un DOM optimal selon Green IT ?",
+                opts: ["Moins de 800 éléments", "Plus de 5000 éléments", "Exactement 1000 éléments", "Aucune limite"],
+                correct: 0,
+                tip: "EcoIndex recommande moins de 800 éléments DOM pour une page éco-conçue."
+            },
+            {
+                q: "Comment mesurer le poids de vos données ?",
+                opts: ["Outils DevTools, EcoIndex, GreenIT-Analysis", "À l'œil nu", "Photoshop", "Microsoft Word"],
+                correct: 0,
+                tip: "Les DevTools navigateur et outils Green IT mesurent précisément le poids transféré."
+            },
+            {
+                q: "Quel est l'impact d'une police web externe ?",
+                opts: ["Ajoute 1 requête HTTP + 50-200 KB de données", "Aucun impact", "Réduit le poids", "Améliore les performances"],
+                correct: 0,
+                tip: "Chaque police web = requête + poids. Les polices système évitent cela complètement."
+            },
+            {
+                q: "Pourquoi éviter les frameworks CSS lourds ?",
+                opts: ["Ils ajoutent du poids inutile (souvent 90% non utilisé)", "Ils sont interdits", "Ils sont gratuits", "Ils améliorent le Green IT"],
+                correct: 0,
+                tip: "Bootstrap complet = 150 KB, mais on n'utilise souvent que 10% du code."
+            },
+            {
+                q: "Quel est le nombre de requêtes HTTP de ce site ?",
+                opts: ["1 seule (tout est inline)", "50 requêtes", "100 requêtes", "20 requêtes"],
+                correct: 0,
+                tip: "Ce site utilise 1 seul fichier HTML avec CSS et JS inline = 1 requête HTTP total !"
             }
+        ];
+
+        let questions = [];
+        let currentQ = 0;
+        let score = 0;
+        let health = 100;
+        let answered = false;
+        let bestScore = parseInt(localStorage.getItem('ecoquest-best') || '0');
+
+        function generateQuiz() {
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            questions = shuffled.slice(0, 5);
+        }
+
+        function calculateMetrics() {
+            const domCount = document.getElementsByTagName('*').length;
+            const pageSize = (new Blob([document.documentElement.outerHTML]).size / 1024).toFixed(1);
             
-            updateStats();
+            document.getElementById('domCount').textContent = domCount;
+            document.getElementById('pageWeight').textContent = pageSize;
         }
-        
-        function updateStats() {
-            document.getElementById('totalTasks').textContent = tasks.length;
-            document.getElementById('activeTasks').textContent = tasks.filter(t => !t.done).length;
-            document.getElementById('completedTasks').textContent = tasks.filter(t => t.done).length;
+
+        document.getElementById('bestScore').textContent = bestScore;
+        generateQuiz();
+        calculateMetrics();
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQ];
+            document.getElementById('questionText').textContent = q.q;
+            document.getElementById('questionNum').textContent = currentQ + 1;
+            
+            const optsArea = document.getElementById('optionsArea');
+            optsArea.innerHTML = q.opts.map((opt, i) => 
+                `<button class="option-btn" onclick="checkAnswer(${i})">${opt}</button>`
+            ).join('');
+            
+            document.getElementById('feedbackArea').innerHTML = '';
+            document.getElementById('nextBtn').classList.add('hidden');
         }
-        
-        document.getElementById('taskInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') addTask();
-        });
-        
-        init();
+
+        function checkAnswer(selected) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQ];
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selected === q.correct;
+            btns[selected].classList.add(isCorrect ? 'correct' : 'wrong');
+            if (!isCorrect) btns[q.correct].classList.add('correct');
+
+            const feedbackDiv = document.getElementById('feedbackArea');
+            if (isCorrect) {
+                score += 10;
+                feedbackDiv.innerHTML = `
+                    <div class="feedback correct">
+                        ✅ Excellent ! +10 points
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">💡 Le saviez-vous ?</div>
+                        <div class="tips-text">${q.tip}</div>
+                    </div>
+                `;
+                updatePlanet('happy');
+            } else {
+                health -= 10;
+                feedbackDiv.innerHTML = `
+                    <div class="feedback wrong">
+                        ❌ Oups ! La planète perd de la santé...
+                    </div>
+                    <div class="tips-box">
+                        <div class="tips-title">💡 Astuce Green IT</div>
+                        <div class="tips-text">${q.tip}</div>
+                    </div>
+                `;
+                updatePlanet('sad');
+            }
+
+            document.getElementById('score').textContent = score;
+            updateHealth();
+
+            if (health <= 0) {
+                setTimeout(gameOver, 1500);
+            } else if (currentQ < questions.length - 1) {
+                document.getElementById('nextBtn').classList.remove('hidden');
+            } else {
+                setTimeout(gameOver, 1500);
+            }
+        }
+
+        function updateHealth() {
+            const healthBar = document.getElementById('healthBar');
+            healthBar.style.width = health + '%';
+            healthBar.textContent = health + '% Santé Planétaire';
+            
+            if (health > 60) {
+                healthBar.style.background = 'linear-gradient(90deg, #27ae60, #2ecc71)';
+            } else if (health > 30) {
+                healthBar.style.background = 'linear-gradient(90deg, #f39c12, #f1c40f)';
+            } else {
+                healthBar.style.background = 'linear-gradient(90deg, #e74c3c, #c0392b)';
+            }
+        }
+
+        function updatePlanet(mood) {
+            const planet = document.getElementById('planet');
+            if (mood === 'happy') {
+                planet.textContent = '🌍';
+            } else {
+                planet.textContent = '🌎';
+                setTimeout(() => planet.textContent = '🌍', 500);
+            }
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            loadQuestion();
+        }
+
+        function gameOver() {
+            document.getElementById('gameArea').classList.add('hidden');
+            document.getElementById('gameOverArea').classList.remove('hidden');
+            
+            const finalScore = document.getElementById('finalScore');
+            const finalMsg = document.getElementById('finalMessage');
+            
+            finalScore.textContent = `${score} points`;
+            
+            if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('ecoquest-best', score);
+                finalMsg.innerHTML = '🎉 <strong>Nouveau record !</strong><br>Vous maîtrisez les 3 critères du Green IT !';
+            } else if (score >= 40) {
+                finalMsg.textContent = '🌟 Excellent ! Vous comprenez bien le Green IT !';
+            } else if (score >= 30) {
+                finalMsg.textContent = '👍 Bon travail ! Continuez à apprendre !';
+            } else {
+                finalMsg.textContent = '📚 Rejouez pour maîtriser les 3 critères Green IT !';
+            }
+        }
+
+        function restartGame() {
+            currentQ = 0;
+            score = 0;
+            health = 100;
+            answered = false;
+            
+            generateQuiz();
+            
+            document.getElementById('gameArea').classList.remove('hidden');
+            document.getElementById('gameOverArea').classList.add('hidden');
+            document.getElementById('score').textContent = '0';
+            document.getElementById('bestScore').textContent = bestScore;
+            
+            updateHealth();
+            loadQuestion();
+        }
+
+        loadQuestion();
     </script>
 </body>
 </html>
